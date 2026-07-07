@@ -14,7 +14,7 @@ const Home = () => {
       <Hero />
 
       <HomeCategories/>
-      <CampaignSlider/>
+      <CampaignSlider/> 
       {/* <Trust/>
       <MobileApp/> */}
       <NeedHelp/>

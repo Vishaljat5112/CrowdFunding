@@ -4,9 +4,9 @@ import Home from "../pages/common/Home.jsx";
 import Login from "../pages/common/Login.jsx";
 import Register from "../pages/common/Register.jsx";
 
-import ProtectedRoute from "./ProtectedRoute.jsx";
+import AdminProtectedRoute from "./AdminProtectedRoute.jsx";
 
-import CreatorDashboard from "../pages/user/CreatorDashboard.jsx";
+import Dashboard from "../pages/user/Dashboard.jsx";
 import CreateCampaign from "../pages/user/CreateCampaign.jsx";
 
 import AdminLogin from "../pages/admin/AdminLogin.jsx";
@@ -18,6 +18,9 @@ import Campaigns from "../pages/common/Campaigns.jsx";
 import PricingPage from "../components/PricingPage.jsx";
 import CodeOfPractice from "../components/CodeOfPractice.jsx";
 import ContactUs from "../components/ContactUs.jsx";
+import CampaignDetails from "../components/CampaignDetails.jsx";
+import Profile from "../pages/user/Profile.jsx";
+import MyCampaigns from "../pages/user/MyCampaign.jsx";
 
 
 const AppRoutes = () => {
@@ -33,16 +36,28 @@ const AppRoutes = () => {
             <Route path="/code-of-practice" element={<CodeOfPractice/>}/>
             <Route path="/contact-us" element={<ContactUs/>}/>
 
+            
+            <Route path="/campaign/:slug" element={<CampaignDetails />} />
+
 
             //creator
             
             <Route path="/creator/create" element={<CreateCampaign/>}/>
+           
+
 
             //admin
 
             <Route path="/admin/login" element={<AdminLogin/>}/>
+  {/* <Route path="/admin/dashboard" element={<AdminDashboard />} /> */}
 
-            <Route element={<ProtectedRoute />}>
+  //profile 
+            <Route path="/profile" element={<Profile />} />
+             <Route path="/dashboard" element={<Dashboard/>}/>
+             <Route path="/my-campaigns" element={<MyCampaigns />} />
+
+
+            <Route element={<AdminProtectedRoute />}>
   <Route path="/admin/dashboard" element={<AdminDashboard />} />
   <Route path="/admin/category" element={<CategoryManager />} />
   <Route path="/admin/pending" element={<PendingCampaigns />} />

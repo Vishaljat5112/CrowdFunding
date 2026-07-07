@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setCategories } from "../../redux/slices/categorySlice";
 import api from "../../services/userApi";
 import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 const CreateCampaign = () => {
   const dispatch = useDispatch();
@@ -90,9 +91,18 @@ const CreateCampaign = () => {
         err.deadline = "90 days - 1.5 year";
     }
 
-    if (!form.document) err.document = "PDF required";
-    else if (!form.document.name.endsWith(".pdf"))
-      err.document = "Only PDF";
+    if (!form.document) {
+  err.document = "File is required";
+} else {
+  const allowedExtensions = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
+
+  const fileName = form.document.name.toLowerCase();
+  const isValid = allowedExtensions.some(ext => fileName.endsWith(ext));
+
+  if (!isValid) {
+    err.document = "Only PDF or Image files are allowed";
+  }
+}
 
     if (!form.image) err.image = "Image required";
     else if (!form.image.name.match(/\.(jpg|jpeg|png)$/))
@@ -259,15 +269,14 @@ const CreateCampaign = () => {
 
       {/* DEADLINE */}
       <div>
-        <input
-          type="date"
-          name="deadline"
-          value={form.deadline}
-          onChange={handleChange}
-          className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50 
-          focus:outline-none focus:ring-2 focus:ring-[#8B2C4A]/30 focus:border-[#8B2C4A] transition"
-        />
-        {errors.deadline && <p className="text-red-500 text-xs mt-1">{errors.deadline}</p>}
+       <label className="block text-sm mb-1">Select Deadline</label>
+<input
+  type="date"
+  name="deadline"
+  value={form.deadline}
+  onChange={handleChange}
+  className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-gray-50"
+/>
       </div>
 
       {/* FILE UPLOAD */}
@@ -338,6 +347,7 @@ const CreateCampaign = () => {
     </form>
   </div>
 </div>
+<Footer/>
  </>
   );
 };

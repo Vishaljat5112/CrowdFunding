@@ -3,6 +3,10 @@ import { useDispatch } from "react-redux";
 import { loginSuccess } from "../../redux/slices/authSlice";
 import api from "../../services/userApi";
 import { useNavigate } from "react-router-dom";
+import login from "../../assets/login.png";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -32,7 +36,9 @@ const Login = () => {
 
     try {
       const res = await api.post("/auth/login", form);
-      dispatch(loginSuccess(res.data));
+
+      
+      dispatch(loginSuccess(res.data.user));
 
       if (res.data.role === "creator") navigate("/creator");
       else navigate("/");
@@ -52,7 +58,9 @@ const Login = () => {
   };
 
   return (
-  <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-[#8B2C4A] to-[#6d1f38] px-4">
+    <> 
+    <Navbar/>
+  <div className="min-h-screen flex items-center justify-center  px-4">
 
     {/* CARD */}
     <div className="bg-white rounded-2xl shadow-xl w-full max-w-4xl flex flex-col md:flex-row overflow-hidden relative">
@@ -68,6 +76,13 @@ const Login = () => {
       {/* LEFT SIDE */}
       <div className="md:w-1/2 bg-[#a94463] text-white flex flex-col items-center justify-center p-8 md:p-10 text-center">
 
+           <div className=" p-6 rounded-2xl ">
+                      <img
+                        src={login}
+                        alt="login image"
+                        className="w-full max-w-md rounded-lg"
+                      />
+                    </div>
         <h2 className="text-xl md:text-2xl font-semibold">
           Welcome to CrowdFunding
         </h2>
@@ -86,11 +101,11 @@ const Login = () => {
           Quickly login using
         </p>
 
-        <button className="w-full bg-red-500 text-white py-2.5 rounded-full mb-4 hover:opacity-90 transition">
+        {/* <button className="w-full bg-red-500 text-white py-2.5 rounded-full mb-4 hover:opacity-90 transition">
           Google
         </button>
 
-        <div className="text-center text-gray-400 text-sm mb-4">or</div>
+        <div className="text-center text-gray-400 text-sm mb-4">or</div> */}
 
         {/* FORM */}
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -148,6 +163,8 @@ const Login = () => {
       </div>
     </div>
   </div>
+              <Footer/>
+  </>
 );
 };
 

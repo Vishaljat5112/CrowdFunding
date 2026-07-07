@@ -39,11 +39,26 @@ export const adminLogin = (req, res) => {
         { expiresIn: "1d" }
       );
 
-      return res.status(200).json({
-        message: "Admin login successful",
-        token,
-        role: "admin",
-      });
+    
+
+
+//cookie token store
+
+        res.cookie("token", token, {
+          httpOnly: true,
+          secure: false,
+          sameSite: "Lax",
+          maxAge: 24*60*60*1000,
+          path: "/",
+        });
+
+        return res.status(200).json({
+          message: "Admin login successful",
+          user:{
+            id: admin.id,
+            role: "admin",
+          },
+        });
 
     } catch (error) {
       console.error("Login Error:", error);

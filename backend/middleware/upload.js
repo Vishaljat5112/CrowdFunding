@@ -13,17 +13,38 @@ const storage = multer.diskStorage({
 
 // file filter
 const fileFilter = (req, file, cb) => {
-  // PDF
   if (file.fieldname === "document") {
-    if (
-      file.mimetype === "application/pdf" ||
-      file.originalname.toLowerCase().endsWith(".pdf")
-    ) {
+
+    const allowedMimeTypes = [
+      "application/pdf",
+
+      // Images
+      "image/jpeg",
+      "image/png",
+      "image/jpg",
+      "image/webp"
+    ];
+
+    const allowedExtensions = [
+      ".pdf",
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp"
+    ];
+
+    const isMimeValid = allowedMimeTypes.includes(file.mimetype);
+    const isExtValid = allowedExtensions.some(ext =>
+      file.originalname.toLowerCase().endsWith(ext)
+    );
+
+    if (isMimeValid && isExtValid) {
       return cb(null, true);
     } else {
-      return cb(new Error("Only PDF allowed"), false);
+      return cb(new Error("Only PDF and Images are allowed"), false);
     }
   }
+
 
   // Image
   if (file.fieldname === "image") {

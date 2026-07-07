@@ -5,6 +5,19 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+
+// logout controller
+export const logoutUser = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: false,
+    sameSite: "Lax",
+    path: "/"
+  });
+
+  return res.json({ message: "Logged out successfully" });
+};
+
 // register
 export const registerUser = async (req, res) => {
   try {
@@ -85,57 +98,52 @@ export const registerUser = async (req, res) => {
 
 // LOGIN 
 export const loginUser = (req, res) => {
-  try {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    // EMPTY CHECK
-    if (!email || !password) {
-      return res.status(400).json({ message: "Email and password required" });
+  if (!email || !password) {
+    return res.status(400).json({ message: "Email and password required" });
+  }
+
+  const sql = "SELECT * FROM users WHERE email = ?";
+
+  db.query(sql, [email], (err, result) => {
+    if (err) return res.status(500).json(err);
+
+    if (result.length === 0) {
+      return res.status(400).json({ message: "Email not found" });
     }
 
-    // EMAIL FORMAT
-    const emailRegex = /^\S+@\S+\.\S+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({ message: "Invalid email format" });
-    }
+    const user = result[0];
 
-    const sql = "SELECT * FROM users WHERE email = ?";
-
-    db.query(sql, [email], async (err, result) => {
+    bcrypt.compare(password, user.password, (err, isMatch) => {
       if (err) return res.status(500).json(err);
-
-      if (result.length === 0) {
-        return res.status(400).json({ message: "Email not found" });
-      }
-
-      const user = result[0];
-
-      // Compare password
-      const isMatch = await bcrypt.compare(password, user.password);
 
       if (!isMatch) {
         return res.status(400).json({ message: "Incorrect password" });
       }
 
-      // JWT NO ROLE
       const token = jwt.sign(
         { id: user.id },
         process.env.JWT_SECRET,
         { expiresIn: "1d" }
       );
 
-      res.json({
-        message: "Login successful",
-        token,
+      //  COOKIE SET
+      res.cookie("token", token, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "Lax",
+        maxAge: 24 * 60 * 60 * 1000,
+      });
+
+      //  RESPONSE
+      return res.json({
         user: {
           id: user.id,
           name: user.name,
-          email: user.email
-        }
+          role: user.role,
+        },
       });
     });
-
-  } catch (error) {
-    res.status(500).json(error);
-  }
+  });
 };

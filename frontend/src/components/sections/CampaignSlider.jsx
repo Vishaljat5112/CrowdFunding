@@ -17,7 +17,7 @@ const CampaignSlider = () => {
 
   const fetchCampaigns = async () => {
     try {
-      const res = await userApi.get("/campaigns");
+      const res = await userApi.get("/campaigns/all");
       setCampaigns(res.data.reverse());
     } catch (err) {
       console.log(err);
@@ -31,14 +31,14 @@ const CampaignSlider = () => {
       <div className="max-w-6xl mx-auto relative">
 
         {/*  LEFT BUTTON */}
-        <div className="swiper-button-prev-custom absolute left-[-20px] top-1/2 -translate-y-1/2 z-10">
+        <div className="swiper-button-prev-custom absolute left-[-60px] top-1/2 -translate-y-1/2 z-10">
           <button className="w-11 h-11 bg-white border border-gray-300 rounded-full shadow flex items-center justify-center hover:scale-105 transition">
             ‹
           </button>
         </div>
 
         {/*  RIGHT BUTTON */}
-        <div className="swiper-button-next-custom absolute right-[-20px] top-1/2 -translate-y-1/2 z-10">
+        <div className="swiper-button-next-custom absolute right-[-60px] top-1/2 -translate-y-1/2 z-10">
           <button className="w-11 h-11 bg-white border border-gray-300 rounded-full shadow flex items-center justify-center hover:scale-105 transition">
             ›
           </button>

@@ -2,22 +2,32 @@ import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../redux/slices/authSlice";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useRef, useEffect, useState } from "react";
+import userApi from "../services/userApi";
 
 const Navbar = () => {
-  const { token } = useSelector((state) => state.auth);
+  
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
+  const location = useLocation(); 
+  const user = useSelector((state) => state.auth.user);
 
   const [open, setOpen] = useState(false); // dropdown
   const [menuOpen, setMenuOpen] = useState(false); // mobile menu
 
   const dropdownRef = useRef();
 
-  const handleLogout = () => {
-    dispatch(logout());
+
+  const handleLogout = async () => {
+  try {
+    await userApi.post("/auth/logout"); // API call
+
+    dispatch(logout()); // redux clear
     navigate("/");
-  };
+  } catch (err) {
+    console.log(err);
+  }
+};
 
   const handleNav = (path) => {
     navigate(path);
@@ -89,7 +99,7 @@ const Navbar = () => {
           {/* CTA */}
           <button
             onClick={() => {
-              if (!token) navigate("/login");
+              if (!user) navigate("/login");
               else navigate("/Creator/create");
             }}
             className="bg-[#8B2C4A] text-white px-5 py-2 rounded-full text-sm font-medium hover:opacity-90"
@@ -103,14 +113,15 @@ const Navbar = () => {
               onClick={() => setOpen(!open)}
               className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-700"
             >
-              V
+              {/* <h1>Welcome, {user?.name}</h1> */}
+             {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
             </button>
 
             {/* DROPDOWN */}
             {open && (
               <div className="absolute right-0 mt-3 w-48 bg-white rounded-md shadow-lg border border-gray-200">
 
-                {!token ? (
+                {!user ? (
                   <>
                     <button
                       onClick={() => {
@@ -134,6 +145,18 @@ const Navbar = () => {
                   </>
                 ) : (
                   <>
+
+
+                  <button
+                      onClick={() => {
+                        navigate("/profile");
+                        setOpen(false);
+                      }}
+                      className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                    >
+                      My Profile
+                    </button>
+
                     <button
                       onClick={() => {
                         navigate("/dashboard");
@@ -176,7 +199,7 @@ const Navbar = () => {
         V
       </div>
       <span className="text-sm text-gray-600">
-        {token ? "Welcome Back" : "Guest"}
+        {user ? "Welcome Back" : "Guest"}
       </span>
     </div>
 
@@ -206,7 +229,7 @@ const Navbar = () => {
     {/* CTA */}
     <button
       onClick={() => {
-        if (!token) navigate("/login");
+        if (!user) navigate("/login");
         else navigate("/Creator/create");
         setMenuOpen(false);
       }}
@@ -218,7 +241,7 @@ const Navbar = () => {
     {/* AUTH SECTION */}
     <div className="border-t pt-3 mt-3 space-y-2">
 
-      {!token ? (
+      {!user ? (
         <>
           <button
             onClick={() => {

@@ -1,4 +1,8 @@
+import { useNavigate } from "react-router-dom";
+
 const CampaignCard = ({ campaign }) => {
+
+  const navigate = useNavigate();
 
   const percent = campaign.goal_amount
     ? Math.min(
@@ -8,7 +12,7 @@ const CampaignCard = ({ campaign }) => {
     : 0;
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1">
+    <div onClick={() => navigate(`/campaign/${campaign.slug}`)} className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-1">
 
       {/* IMAGE */}
       <div className="relative">
@@ -61,12 +65,15 @@ const CampaignCard = ({ campaign }) => {
         <div className="flex justify-between items-center pt-2">
 
           {/* CREATOR */}
-          <p className="text-xs text-gray-500">
+          {/* <p className="text-xs text-gray-500">
             Created by{" "}
             <span className="text-gray-700 font-medium">
               {campaign.creator_name || "User"}
             </span>
-          </p>
+          </p> */}
+          <button  onClick={() => navigate(`/campaign/${campaign.slug}`)}  className="bg-[#8B2C4A] text-white px-6 py-2 rounded-full hover:opacity-90 transition">
+            Donate
+          </button>
 
           {/* SUPPORTERS (static for now) */}
           <span className="text-xs bg-gray-100 px-3 py-1 rounded-full">

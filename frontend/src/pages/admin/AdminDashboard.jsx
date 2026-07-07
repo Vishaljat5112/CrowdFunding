@@ -4,13 +4,15 @@ import { FiClock, FiCheckCircle } from "react-icons/fi";
 import adminApi from "../../services/adminApi";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 const AdminDashboard = () => {
+
+  console.log("ADMIN DASHBOARD OPEN");
   const [pendingCount, setPendingCount] = useState(0);
   const [approvedCount, setApprovedCount] = useState(0);
 
   const fetchStats = async () => {
     try {
       const pending = await adminApi.get("/admin/campaigns/pending");
-      const approved = await adminApi.get("/campaigns");
+      const approved = await adminApi.get("/campaigns/all");
 
       setPendingCount(pending.data.length);
       setApprovedCount(approved.data.length);

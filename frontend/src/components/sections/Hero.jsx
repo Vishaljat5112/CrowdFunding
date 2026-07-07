@@ -1,13 +1,13 @@
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import home from "../../assets/home.svg";
+import home from "../../assets/home.png";
 
 const Hero = () => {
-  const { token } = useSelector((state) => state.auth);
+  const  user  = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
 
   const handleCreate = () => {
-    if (!token) {
+    if (!user) {
       navigate("/login");
     } else {
       navigate("/creator/create");
@@ -64,7 +64,7 @@ const Hero = () => {
         {/* RIGHT */}
         <div className="flex justify-center">
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm">
+          <div className=" p-6 rounded-2xl ">
             <img
               src={home}
               alt="Crowdfunding"

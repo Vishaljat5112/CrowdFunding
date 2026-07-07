@@ -9,7 +9,7 @@ const Campaigns = () => {
 
   const fetchCampaigns = async () => {
     try {
-      const res = await userApi.get("/campaigns");
+      const res = await userApi.get("/campaigns/all");
         console.log("API DATA ", res.data); //check data
       setCampaigns(res.data);
     } catch (err) {

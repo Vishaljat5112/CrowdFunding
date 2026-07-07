@@ -63,7 +63,8 @@ const HomeCategories = () => {
             className="flex-1 px-6 py-4 outline-none text-sm text-gray-600"
           />
 
-          <button className="bg-[#8B2C4A] w-12 h-12 flex items-center justify-center rounded-full mr-2">
+            {/* bg-[#8B2C4A] */}
+          <button className=" w-12 h-12 flex items-center justify-center rounded-full mr-2">
   <img
     src={search}
     alt="search"
@@ -94,8 +95,8 @@ const HomeCategories = () => {
                 : "bg-[#F9F9F9] border border-gray-200 hover:shadow-md"
             }`}
           >
-            {/* IMAGE WITH MAROON BG */}
-            <div className="w-11 h-11 bg-[#8B2C4A] rounded-full flex items-center justify-center shadow">
+            {/* IMAGE WITH MAROON BG bg-[#8B2C4A] */}
+            <div className="w-11 h-11  rounded-full flex items-center justify-center shadow">
               <img
                 src={BASE_URL + cat.image}
                 alt={cat.name}
@@ -126,7 +127,9 @@ const HomeCategories = () => {
                 : "bg-[#F9F9F9] border border-gray-200 hover:shadow-md"
             }`}
           >
-            <div className="w-11 h-11 bg-[#8B2C4A] text-white flex items-center justify-center rounded-full shadow">
+
+            {/* bg-[#8B2C4A] */}
+            <div className="w-11 h-11  text-black text-lg font-bold flex items-center justify-center rounded-full shadow">
               ⋯
             </div>
 
@@ -155,8 +158,8 @@ const HomeCategories = () => {
                       : "hover:bg-gray-100"
                   }`}
                 >
-                  {/*  IMAGE WITH MAROON BG */}
-                  <div className="w-8 h-8 bg-[#8B2C4A] rounded-full flex items-center justify-center">
+                  {/*  IMAGE WITH MAROON BG bg-[#8B2C4A]*/}
+                  <div className="w-8 h-8  rounded-full flex items-center justify-center">
                     <img
                       src={BASE_URL + cat.image}
                       alt={cat.name}

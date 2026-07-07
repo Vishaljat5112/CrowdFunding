@@ -3,6 +3,10 @@ import api from "../../services/userApi";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { loginSuccess } from "../../redux/slices/authSlice";
+import  signup from "../../assets/sign-up.png";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
+
 
 const Register = () => {
   const navigate = useNavigate();
@@ -62,7 +66,9 @@ const Register = () => {
   };
 
   return (
-  <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-[#8B2C4A] to-[#6d1f38] px-4">
+    <>
+    <Navbar/>
+  <div className="min-h-screen flex items-center justify-center  px-4">
 
     {/* CARD */}
     <div className="bg-white rounded-2xl shadow-xl w-full max-w-4xl flex flex-col md:flex-row overflow-hidden relative">
@@ -77,6 +83,14 @@ const Register = () => {
 
       {/* LEFT */}
       <div className="md:w-1/2 bg-[#a94463] text-white flex flex-col items-center justify-center p-8 md:p-10 text-center">
+
+
+                    <div className="p-6 rounded-2xl">
+                      <img src={signup} 
+                      alt="signup image" 
+                      className="w-full max-w-md rounded-lg
+                      "/>
+                    </div>
 
         <h2 className="text-xl md:text-2xl font-semibold">
           Join CrowdFunding
@@ -181,6 +195,8 @@ const Register = () => {
       </div>
     </div>
   </div>
+  <Footer/>
+  </>
 );
 };
 

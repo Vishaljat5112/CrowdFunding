@@ -20,4 +20,5 @@ export  const connectDB = () => {
     });
 };
 
+
 export default db;

@@ -5,14 +5,14 @@ import { useNavigate } from "react-router-dom";
 
 const Footer = () => {
 
-    const { token } = useSelector((state) => state.auth);
+    const  user  = useSelector((state) => state.auth.user);
 const navigate = useNavigate();
 
 const handleStart = () => {
-  if (!token) {
+  if (!user) {
     navigate("/login");
   } else {
-    navigate("/creator/create"); // ya /creator/create jo tera route hai
+    navigate("/creator/create"); 
   }
 };
 

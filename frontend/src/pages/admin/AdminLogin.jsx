@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../services/adminApi";
+import { useDispatch } from "react-redux";
+import { loginSuccess } from "../../redux/slices/authSlice";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
+
+  const dispatch = useDispatch();
 
   const [form, setForm] = useState({
     email: "",
@@ -38,11 +42,16 @@ const AdminLogin = () => {
       return setErrors(validationErrors);
     }
 
-    try {
-  const res = await api.post("/admin/login", form);
+    
 
-  localStorage.setItem("adminToken", res.data.token);
-  navigate("/admin/dashboard");
+    try {
+
+  const res = await api.post("/admin/login", form);
+      console.log("LOGIN RESPONSE:", res.data);
+dispatch(loginSuccess(res.data.user));
+navigate("/admin/dashboard");
+window.location.href = "/admin/dashboard";
+  
 
 } catch (err) {
   const message = err.response?.data?.message?.toLowerCase();
@@ -54,6 +63,7 @@ const AdminLogin = () => {
     setErrors({ password: "Incorrect password" });
 
   } else {
+    console.log(err);
     setErrors({ email: "Something went wrong" });
   }
 }
